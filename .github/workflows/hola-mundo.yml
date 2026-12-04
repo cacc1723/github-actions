@@ -1,0 +1,26 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+#Cuándo se ejecuta (al hacer push o manualmente)
+on: [push, workflow_dispatch]
+
+jobs:
+  ejecutar-script:
+    # Sistema operativo donde correrá
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Descargar tu código (opcional si solo ejecutas un comando directo)
+      - name: Obtener código del repositorio
+        uses: actions/checkout@v4
+
+      # Paso 2: Configurar la versión de Python
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. Ejecuta tu archivo
+      - name: Ejecutar main.py
+        run: python main.py
